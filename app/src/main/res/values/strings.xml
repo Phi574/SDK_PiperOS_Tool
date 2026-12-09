@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">PiperOS SDK</string>
+    <string name="app_version">SDK 1.0.0.PRE</string>
+    <string name="check_services">Kiểm tra PiperOS Services</string>
+    <string name="services_not_checked">Chưa kiểm tra dịch vụ</string>
+    <string name="services_checking">Đang kiểm tra…</string>
+    <string name="services_available">PiperOS Services %1$s đang hoạt động.</string>
+    <string name="services_unavailable">Chưa kết nối được PiperOS Services: %1$s</string>
+    <string name="unknown_error">lỗi không xác định</string>
+</resources>
