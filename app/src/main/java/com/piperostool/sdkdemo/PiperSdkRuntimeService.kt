@@ -12,10 +12,16 @@ import com.piperos.services.sdk.IPiperSdkRuntime
 class PiperSdkRuntimeService : Service() {
     private val binder = object : IPiperSdkRuntime.Stub() {
         override fun health(): Bundle {
-            if (!isTrustedHealthCaller()) return Bundle().apply {
-                putBoolean("ok", false)
-                putString("error", "Untrusted PiperOS Tool or Services caller")
+            val caller = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
+                .firstOrNull { it == SERVICES_PACKAGE || it == PIPEROS_TOOL_PACKAGE } ?: "untrusted"
+            if (!isTrustedHealthCaller()) {
+                RuntimeLog.add(this@PiperSdkRuntimeService, "health · $caller · denied")
+                return Bundle().apply {
+                    putBoolean("ok", false)
+                    putString("error", "Untrusted PiperOS Tool or Services caller")
+                }
             }
+            RuntimeLog.add(this@PiperSdkRuntimeService, "health · $caller · ok")
             return Bundle().apply {
                 putBoolean("ok", true)
                 putInt("sdk_api_version", SDK_API_VERSION)
@@ -46,7 +52,7 @@ class PiperSdkRuntimeService : Service() {
 
     companion object {
         const val ACTION_BIND = "com.piper.os.sdk.action.BIND_RUNTIME"
-        const val SDK_VERSION = "1.0.1.PRE"
+        const val SDK_VERSION = "1.0.2"
         const val SDK_API_VERSION = 1
         private const val SERVICES_PACKAGE = "com.piperostool.services"
         private const val SERVICES_ROOT_CERT_SHA256 = "7524F93E859F83B87F68C1E42A25B5D8B9EAE81F130E28728A0DB658D756E473"
