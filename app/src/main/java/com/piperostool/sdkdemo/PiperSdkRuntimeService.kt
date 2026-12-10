@@ -10,6 +10,11 @@ import com.piperos.services.sdk.IPiperSdkRuntime
 
 /** Separate runtime endpoint consumed by PiperOS Services. It intentionally has no launcher UI. */
 class PiperSdkRuntimeService : Service() {
+    override fun onCreate() {
+        super.onCreate()
+        SdkHealthAuditWork.schedule(this)
+    }
+
     private val binder = object : IPiperSdkRuntime.Stub() {
         override fun health(): Bundle {
             val caller = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
@@ -52,7 +57,7 @@ class PiperSdkRuntimeService : Service() {
 
     companion object {
         const val ACTION_BIND = "com.piper.os.sdk.action.BIND_RUNTIME"
-        const val SDK_VERSION = "1.0.2"
+        const val SDK_VERSION = "1.0.3"
         const val SDK_API_VERSION = 1
         private const val SERVICES_PACKAGE = "com.piperostool.services"
         private const val SERVICES_ROOT_CERT_SHA256 = "7524F93E859F83B87F68C1E42A25B5D8B9EAE81F130E28728A0DB658D756E473"

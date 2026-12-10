@@ -1,6 +1,6 @@
 # PiperOS Tool SDK
 
-PiperOS SDK provides a separately installed runtime service, with a thin AAR client used by PiperOS Tool and PiperOS Services. Release 1.0.2.PRE (versionCode 102) exposes a private Binder health and identity endpoint to the independently signed Services package. Its dashboard is opened from Tool Settings and it has no launcher icon. The SDK app targets Android 17 QPR2 (API 37.2) and supports Android 11 (API 30) and newer.
+PiperOS SDK provides a separately installed runtime service, with a thin AAR client used by PiperOS Tool and PiperOS Services. Release 1.0.3.PRE (versionCode 103) exposes a private Binder health and identity endpoint to the independently signed Services package and runs a low-frequency WorkManager signer audit. Its dashboard is opened from Tool Settings and it has no launcher icon. WorkManager records a low-frequency local signer audit for the separately installed components. The SDK app targets Android 17 QPR2 (API 37.2) and supports Android 11 (API 30) and newer.
 
 ## Three linked repositories
 
