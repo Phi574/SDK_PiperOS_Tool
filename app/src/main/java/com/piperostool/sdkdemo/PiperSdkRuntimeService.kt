@@ -33,7 +33,9 @@ class PiperSdkRuntimeService : Service() {
                 putInt("sdk_api_version", SDK_API_VERSION)
                 putString("sdk_version", SDK_VERSION)
                 putLong("checked_at", android.os.SystemClock.elapsedRealtime())
-                putStringArrayList("capabilities", arrayListOf("component_identity", "service_health", "secure_ipc", "per_request_feature_authorization"))
+                putString("runtime_mode", "binder_on_demand")
+                putInt("background_contract_revision", 1)
+                putStringArrayList("capabilities", arrayListOf("component_identity", "service_health", "secure_ipc", "per_request_feature_authorization", "turbo_sound_authorization"))
             }
         }
 
@@ -103,7 +105,7 @@ class PiperSdkRuntimeService : Service() {
 
     companion object {
         const val ACTION_BIND = "com.piper.os.sdk.action.BIND_RUNTIME"
-        const val SDK_VERSION = "1.0.4"
+        const val SDK_VERSION = "1.0.5.PRE"
         const val SDK_API_VERSION = 2
         private const val SERVICES_PACKAGE = "com.piperostool.services"
         private const val SERVICES_ROOT_CERT_SHA256 = "7524F93E859F83B87F68C1E42A25B5D8B9EAE81F130E28728A0DB658D756E473"
@@ -120,6 +122,7 @@ class PiperSdkRuntimeService : Service() {
             "adb" to setOf("health", "open", "status", "pair", "connect", "disconnect", "configure", "command", "file_read", "file_write"),
             "files" to setOf("health", "open", "read", "write", "delete", "copy", "move", "backup", "restore", "compress", "extract", "cancel"),
             "phone_assistant" to setOf("health", "open", "status", "refresh", "configure", "enable", "disable", "remind", "sync", "capture_notification", "remove_notification"),
+            "turbo_sound" to setOf("health", "open", "status", "configure", "enable", "preset", "reset"),
             "app_updates" to setOf("check", "download", "cancel", "install", "retry")
         )
     }
