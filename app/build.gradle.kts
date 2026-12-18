@@ -16,8 +16,8 @@ android {
         applicationId = "com.piperostool.sdk"
         minSdk = 30
         targetSdk = 37
-        versionCode = 105
-        versionName = "1.0.5.PRE"
+        versionCode = 106
+        versionName = "1.0.6.PRE"
     }
     if (signingFile.isFile) {
         signingConfigs.create("piperRelease") {
@@ -33,7 +33,7 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             if (signingFile.isFile) signingConfig = signingConfigs.getByName("piperRelease")
         }
     }

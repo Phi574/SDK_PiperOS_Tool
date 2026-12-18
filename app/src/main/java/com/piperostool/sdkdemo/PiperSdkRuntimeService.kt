@@ -18,6 +18,7 @@ class PiperSdkRuntimeService : Service() {
 
     private val binder = object : IPiperSdkRuntime.Stub() {
         override fun health(): Bundle {
+            if (!RuntimeIdentity.verified(this@PiperSdkRuntimeService)) return denial("SDK signing identity is invalid")
             val caller = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
                 .firstOrNull { it == SERVICES_PACKAGE || it == PIPEROS_TOOL_PACKAGE } ?: "untrusted"
             if (!isTrustedHealthCaller()) {
@@ -40,6 +41,7 @@ class PiperSdkRuntimeService : Service() {
         }
 
         override fun authorizeOperation(feature: String?, operation: String?, requestId: String?): Bundle {
+            if (!RuntimeIdentity.verified(this@PiperSdkRuntimeService)) return denial("SDK signing identity is invalid")
             val callerPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
             if (SERVICES_PACKAGE !in callerPackages || !isTrustedPackage(SERVICES_PACKAGE, SERVICES_ROOT_CERT_SHA256)) {
                 RuntimeLog.add(this@PiperSdkRuntimeService, "feature_request · denied caller")
@@ -105,14 +107,14 @@ class PiperSdkRuntimeService : Service() {
 
     companion object {
         const val ACTION_BIND = "com.piper.os.sdk.action.BIND_RUNTIME"
-        const val SDK_VERSION = "1.0.5.PRE"
+        const val SDK_VERSION = "1.0.6.PRE"
         const val SDK_API_VERSION = 2
         private const val SERVICES_PACKAGE = "com.piperostool.services"
         private const val SERVICES_ROOT_CERT_SHA256 = "7524F93E859F83B87F68C1E42A25B5D8B9EAE81F130E28728A0DB658D756E473"
         private const val PIPEROS_TOOL_PACKAGE = "com.piper.os.tool"
         private const val PIPEROS_TOOL_ROOT_CERT_SHA256 = "2146EE0C106ED02C127BCFFF4187C433D9FBDC310B8CE1FE0ED0184B33556B36"
         private val ALLOWED_OPERATIONS = mapOf(
-            "authentication" to setOf("health", "open", "status", "sign_in", "sign_up", "password_reset", "change_password", "update_profile", "sign_out", "link", "unlink", "refresh"),
+            "authentication" to setOf("health", "open", "status", "lookup_email", "sign_in", "sign_up", "password_reset", "change_password", "update_profile", "sign_out", "link", "unlink", "refresh"),
             "browser" to setOf("health", "open", "navigate", "download", "cancel", "sync", "passkey", "profile"),
             "qr" to setOf("health", "open", "scan", "generate", "decode"),
             "media" to setOf("health", "open", "play", "pause", "stop", "seek", "cast", "configure"),
